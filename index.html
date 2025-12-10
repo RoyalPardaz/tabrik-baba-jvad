@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تبریک مردانه (تم قهوه)</title>
+    <style>
+        /* CSS برای طراحی و افکت‌ها */
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            /* پس‌زمینه تم قهوه: گرادیانت قهوه‌ای و بژ */
+            background: linear-gradient(135deg, #2c1a1a 0%, #4e342e 50%, #efebe9 100%);
+            font-family: 'Tahoma', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* دکمه رسمی و مردانه */
+        #fancyButton {
+            padding: 20px 40px;
+            font-size: 1.8em;
+            cursor: pointer;
+            border: 3px solid #8b4513; /* حاشیه چوبی */
+            border-radius: 10px; /* لبه‌های مستطیلی‌تر */
+            /* گرادیانت قهوه‌ای رسمی */
+            background: linear-gradient(180deg, #6d4c41, #4e342e, #3e2723);
+            color: #ffebcd; /* رنگ کرم روشن */
+            /* سایه تیره و عمیق */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 50px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            z-index: 5;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+            letter-spacing: 2px;
+        }
+
+        #fancyButton:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9), 0 0 80px rgba(0, 0, 0, 0.7);
+        }
+
+        /* استایل متن تبریک */
+        #messageContainer {
+            margin-top: 50px;
+            font-size: 2.8em;
+            text-align: center;
+            color: #f5deb3; /* رنگ گندمی/کرم برای متن */
+            opacity: 0;
+            transform: scale(0.1);
+            position: relative;
+            z-index: 3;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        /* "بابا جواد" بدون افکت طلایی، با تاکید ساده */
+        .highlight {
+            font-weight: 900;
+            color: #cd853f; /* رنگ قهوه‌ای روشن/برنز */
+            display: inline-block;
+            margin-left: 10px;
+        }
+        
+        /* افکت برای ایموجی قلب (تپش و درخشش) */
+        .heart-effect {
+            display: inline-block;
+            color: #dc143c; /* رنگ زرشکی عمیق برای قلب */
+            margin: 0 5px;
+            animation: pulse 1.5s infinite ease-in-out alternate; /* افکت تپش */
+            text-shadow: 0 0 15px #dc143c, 0 0 5px #dc143c; /* افکت درخشش نئونی */
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.2); }
+        }
+
+        /* افکت لرزش/تکان خوردن (Jiggle/Shake) */
+        @keyframes jiggle {
+            0%, 100% { transform: scale(1.1) rotate(0deg); }
+            25% { transform: scale(1.1) rotate(-0.5deg); }
+            75% { transform: scale(1.1) rotate(0.5deg); }
+        }
+
+        .jiggle-animation {
+            animation: jiggle 0.5s ease-in-out 0s 4 alternate;
+        }
+
+        /* متن امضا در پایین صفحه */
+        #signature {
+            position: absolute;
+            bottom: 30px;
+            font-size: 1.4em;
+            color: #a0522d; /* قهوه‌ای متمایل به چوب */
+            font-style: italic;
+            opacity: 0;
+            transition: opacity 1.5s ease 1.5s;
+        }
+
+        /* افکت ذرات (حالت دانه‌های قهوه یا بخار) */
+        .particle {
+            position: absolute;
+            /* رنگ قهوه‌ای تیره و کرم */
+            background: radial-gradient(circle, #704214 0%, transparent 70%); 
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <button id="fancyButton">☕ کلیک کنید 💼</button>
+
+    <div id="messageContainer">
+        <span class="highlight">بابا جواد</span>
+        <span>روزت نیست</span>
+        <br>
+        <span>ولی همیشه تو قلب منی</span>
+        <span class="heart-effect">❤️</span>
+    </div>
+
+    <div id="signature">از طرف عرفان</div>
+
+    <script>
+        const button = document.getElementById('fancyButton');
+        const messageContainer = document.getElementById('messageContainer');
+        const signature = document.getElementById('signature');
+        const body = document.body;
+
+        button.addEventListener('click', (event) => {
+            // 1. نمایش پیام با افکت زوم فنری
+            messageContainer.style.transition = 'opacity 0.8s ease, transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            messageContainer.style.opacity = '1';
+            messageContainer.style.transform = 'scale(1.1)'; // کمی کمتر بزرگ شود تا رسمی‌تر باشد
+
+            // 2. اضافه کردن افکت لرزش/تکان خوردن
+            setTimeout(() => {
+                messageContainer.classList.add('jiggle-animation');
+                setTimeout(() => {
+                    messageContainer.classList.remove('jiggle-animation');
+                    messageContainer.style.transform = 'scale(1)';
+                }, 2500);
+            }, 800);
+
+            // 3. پنهان کردن دکمه
+            button.style.opacity = '0';
+            button.style.pointerEvents = 'none';
+            button.style.transform = 'scale(0.5)';
+
+            // 4. نمایش امضا
+            signature.style.opacity = '1';
+
+            // 5. اجرای افکت بخار/ذرات (Particles)
+            launchParticles(event.clientX, event.clientY);
+        });
+
+        function launchParticles(x, y) {
+            // رنگ‌های تم قهوه: قهوه‌ای سوخته، بژ
+            const colors = ['#8b4513', '#a0522d', '#b8860b', '#f5deb3', '#efebe9'];
+            
+            for (let i = 0; i < 40; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // انتخاب رنگ و اندازه
+                const size = Math.random() * 8 + 3;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                // موقعیت شروع از مرکز دکمه
+                particle.style.left = `${button.offsetLeft + button.offsetWidth / 2 + (Math.random() - 0.5) * 50}px`;
+                particle.style.top = `${button.offsetTop + button.offsetHeight / 2 + (Math.random() - 0.5) * 50}px`;
+
+                // تعریف انیمیشن (شبیه به بخار)
+                const duration = Math.random() * 3 + 4;
+                const delay = Math.random() * 1;
+                
+                particle.style.transition = `transform ${duration}s ease-out, opacity 1s ease`;
+                
+                // پرتاب به سمت بالا (شبیه بخار)
+                const endY = -Math.random() * 300 - 100; // تا 400 واحد بالاتر
+                const endX = (Math.random() - 0.5) * 100; // کمی در محور X حرکت کند
+
+                setTimeout(() => {
+                    particle.style.opacity = 0;
+                    particle.style.transform = `translate(${endX}px, ${endY}px) scale(0.5)`;
+                }, 50); // کمی تاخیر برای شروع افکت
+                
+                body.appendChild(particle);
+
+                // حذف بعد از اتمام
+                setTimeout(() => particle.remove(), (duration + delay) * 1000 + 100);
+            }
+        }
+    </script>
+</body>
+</html>
